@@ -16,12 +16,12 @@
             <button type="button" class="botao-imagem">Adicionar imagem</button>     
         </div>
 
-        <form class="coluna-formulario" onsubmit="return validar(this)">
+        <form class="coluna-formulario" novalidate>
             <h1 class="titulo">Cadastrar Prato</h1>
-            <input name="nome" type="text" placeholder="Nome do prato" class="campo campo-largo"/>
+            <input id="nomePrato" name="nome" type="text" placeholder="Nome do prato" class="campo campo-largo"/>
 
             <div class="linha">
-                <select name="categoria" class="campo">
+                <select id="categoriaPrato" name="categoria" class="campo">
                     <option selected disabled>Categoria</option>
                     <option>Entrada</option>
                     <option>Prato principal</option>
@@ -31,59 +31,59 @@
                     <option>Lanche</option>
                 </select>
 
-                <input name="preco" step="0.01"  min="0" type="number" placeholder="Preço" class="campo"/>
+                <input id="precoPrato" name="preco" step="0.01"  min="0" type="number" placeholder="Preço" class="campo"/>
             </div>
 
-            <input type="text" placeholder="Código" class="campo campo-largo" disabled/>
+            <input id="codigoPrato" name="codigo" type="text" placeholder="Código" class="campo campo-largo" disabled/>
 
             <h2 class="subtitulo">Porção</h2>
 
             <label class="opcao">
-                <input type="radio" name="porcao" checked/>
+                <input type="radio" id="porcaoIndividual" name="porcao" value="Individual" checked/>
                 Individual
             </label>
             <label class="opcao">
-                <input type="radio" name="porcao"/>
+                <input type="radio" id="porcaoDuasPessoas" name="porcao" value="Duas pessoas"/>
                 Duas pessoas
             </label>
             <label class="opcao">
-                <input type="radio" name="porcao"/>
+                <input type="radio" id="porcaoCompartilhar" name="porcao" value="Compartilhar"/>
                 Compartilhar
             </label>
 
-            <textarea name="descricao" placeholder="Adicione uma descrição" class="campo campo-largo descricao"></textarea>
+            <textarea id="descricaoPrato" name="descricao" placeholder="Adicione uma descrição" class="campo campo-largo descricao"></textarea>
 
             <h2 class="subtitulo">Tags</h2>
             <div class="grade-tags">
                 <label class="opcao">
-                    <input checked  type="checkbox"/>
+                    <input id="tagNovidade" name="tags" value="Novidade" checked type="checkbox"/>
                     Novidade
                 </label>
                 <label class="opcao">
-                    <input type="checkbox"/>
+                    <input id="tagVegetariano" name="tags" value="Vegetariano" type="checkbox"/>
                     Vegetariano
                 </label>
                 <label class="opcao">
-                    <input type="checkbox"/>
+                    <input id="tagSemGluten" name="tags" value="Sem glúten" type="checkbox"/>
                     Sem glúten
                 </label>
                 <label class="opcao">
-                    <input type="checkbox"/>
+                    <input id="tagPratoExecutivo" name="tags" value="Prato executivo" type="checkbox"/>
                     Prato executivo
                 </label>
                 <label class="opcao">
-                    <input type="checkbox"/>
+                    <input id="tagPicante" name="tags" value="Picante" type="checkbox"/>
                     Picante
                 </label>
                 <label class="opcao">
-                    <input type="checkbox"/>
+                    <input id="tagMaisVendido" name="tags" value="Mais vendido" type="checkbox"/>
                     Mais vendido
                 </label>
             </div>
 
             <div class="rodape">
                 <button type="reset" class="botao botao-cancelar">Cancelar</button>
-                <button type="submit" class="botao botao-salvar">Salvar</button>
+                <button type="button" class="botao botao-salvar" onclick="cadastrarPrato()">Salvar</button>
             </div>
 
         </form>
@@ -93,31 +93,102 @@
 </html>
 
 <script>
-    function validar(form){
-        if(form.nome.value.trim() === ""){
-            alert("Preencha o nome do novo prato");
-            return false;
-        }
 
-        if(form.categoria.value === "Categoria"){
-            alert("Escolha uma categoria válida");
-            return false;
-        }
+  window.onload = function () {
+    document.getElementById("codigoPrato").value = Math.floor(1000 + Math.random() * 9000);
+  };
 
-        if(form.preco.value.trim() === "" || form.preco.value.trim() <= 0){
-            alert("Preencha com um valor de preço válido");
-            return false;
-        }
+  function cadastrarPrato() {
 
-        if(form.descricao.value.length < 20 || form.descricao.value.trim() === ""){
-            alert("O campo de descrição deve estar preenchido (mínimo de 20 caracteres)")
-            return false;
-        }
-        
-        alert("Prato cadastrado com sucesso!");
-        return true;
+    var nomePrato = document.getElementById("nomePrato").value;
+    var categoriaPrato = document.getElementById("categoriaPrato").value;
+    var precoPrato = document.getElementById("precoPrato").value;
+    var codigoPrato = document.getElementById("codigoPrato").value;
+    var descricaoPrato = document.getElementById("descricaoPrato").value;
 
+    var porcaoIndividual = document.getElementById("porcaoIndividual");
+    var porcaoDuasPessoas = document.getElementById("porcaoDuasPessoas");
+    var porcaoCompartilhar = document.getElementById("porcaoCompartilhar");
+
+    var porcaoSelecionada = null;
+
+    if (porcaoIndividual.checked) {
+      porcaoSelecionada = porcaoIndividual.value;
+    } else if (porcaoDuasPessoas.checked) {
+      porcaoSelecionada = porcaoDuasPessoas.value;
+    } else if (porcaoCompartilhar.checked) {
+      porcaoSelecionada = porcaoCompartilhar.value;
     }
+
+    var tags = [];
+
+    if (document.getElementById("tagNovidade").checked) {
+      tags.push("Novidade");
+    }
+    if (document.getElementById("tagVegetariano").checked) {
+      tags.push("Vegetariano");
+    }
+    if (document.getElementById("tagSemGluten").checked) {
+      tags.push("Sem glúten");
+    }
+    if (document.getElementById("tagPratoExecutivo").checked) {
+      tags.push("Prato executivo");
+    }
+    if (document.getElementById("tagPicante").checked) {
+      tags.push("Picante");
+    }
+    if (document.getElementById("tagMaisVendido").checked) {
+      tags.push("Mais vendido");
+    }
+
+    var tagsString = tags.join(", ");
+
+    if (
+      nomePrato.trim() === "" ||
+      categoriaPrato === "Categoria" ||
+      precoPrato === "" || precoPrato <= 0 ||
+      porcaoSelecionada == null ||
+      descricaoPrato.trim() === "" || descricaoPrato.length < 20 ||
+      tags.length === 0
+    ) {
+      alert("Preencha todos os campos corretamente para prosseguir");
+      return;
+    }
+
+    fetch("http://localhost:8080/pratos", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        nome: nomePrato,
+        categoria: categoriaPrato,
+        preco: parseFloat(precoPrato),
+        codigo: parseInt(codigoPrato, 10),
+        porcao: porcaoSelecionada,
+        descricao: descricaoPrato,
+        tags: tagsString
+      })
+    })
+      .then(function (resposta) {
+        console.log("ESTOU NO THEN DO cadastrarPrato()!");
+        console.log(resposta);
+
+        if (resposta.ok) {
+          resposta.json().then(function (json) {
+            console.log(json);
+            alert("Prato cadastrado com sucesso!");
+          });
+        } else {
+          alert("Erro ao cadastrar o prato (status " + resposta.status + ")");
+        }
+      })
+      .catch(function (erro) {
+        console.log(erro);
+        alert("Não foi possível conectar ao servidor. Verifique se o back-end está rodando.");
+      });
+
+  }
 
 </script>
 
