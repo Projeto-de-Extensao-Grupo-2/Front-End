@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" href="assets/img/icon-pag.png">
 </head>
 <body>
+    <div class="pagina">
     <div class="card">
         <div class="coluna-imagem">
             <!-- decorativo isso aqui -->
@@ -89,6 +90,18 @@
         </form>
     </div>
 
+    <div class="card card-lista">
+        <div class="cabecalho-lista">
+            <h1 class="titulo">Pratos cadastrados</h1>
+            <span class="selo-contagem" id="contagemPratos">-</span>
+        </div>
+
+        <div class="lista-pratos" id="listaPratos">
+            <!-- os pratos vindos da API aparecem aqui -->
+        </div>
+    </div>
+    </div>
+
 </body>
 </html>
 
@@ -96,7 +109,77 @@
 
   window.onload = function () {
     document.getElementById("codigoPrato").value = Math.floor(1000 + Math.random() * 9000);
+    carregarPratos();
   };
+
+  function carregarPratos() {
+    fetch("http://localhost:8080/pratos")
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Status " + resposta.status);
+        }
+        return resposta.json();
+      })
+      .then(function (pratos) {
+        exibirPratos(pratos);
+      })
+      .catch(function (erro) {
+        console.log(erro);
+        document.getElementById("listaPratos").innerHTML =
+          '<p class="mensagem-vazia">Não foi possível carregar os pratos. Verifique se o back-end está rodando.</p>';
+      });
+  }
+
+  function exibirPratos(pratos) {
+    var listaPratos = document.getElementById("listaPratos");
+    var contagemPratos = document.getElementById("contagemPratos");
+
+    listaPratos.innerHTML = "";
+    contagemPratos.textContent = pratos.length;
+
+    if (pratos.length === 0) {
+      listaPratos.innerHTML = '<p class="mensagem-vazia">Nenhum prato cadastrado ainda.</p>';
+      return;
+    }
+
+    pratos.forEach(function (prato) {
+      listaPratos.appendChild(criarCartaoPrato(prato));
+    });
+  }
+
+  function criarCartaoPrato(prato) {
+    var cartao = document.createElement("article");
+    cartao.className = "cartao-prato";
+
+    var precoFormatado = Number(prato.preco).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+    var tagsArray = prato.tags ? prato.tags.split(",").map(function (tag) {
+      return tag.trim();
+    }) : [];
+
+    var tagsHtml = tagsArray.map(function (tag) {
+      return '<span class="mini-tag">' + tag + '</span>';
+    }).join("");
+
+    cartao.innerHTML =
+      '<div class="cartao-prato__principal">' +
+        '<div>' +
+          '<h3 class="cartao-prato__nome">' + prato.nome + '</h3>' +
+          '<p class="cartao-prato__secundario">' + prato.categoria + ' &bull; ' + prato.porcao + '</p>' +
+        '</div>' +
+        '<span class="cartao-prato__preco">' + precoFormatado + '</span>' +
+      '</div>' +
+      '<p class="cartao-prato__descricao">' + prato.descricao + '</p>' +
+      '<div class="cartao-prato__rodape">' +
+        '<div class="cartao-prato__tags">' + tagsHtml + '</div>' +
+        '<span class="cartao-prato__codigo">#' + prato.codigo + '</span>' +
+      '</div>';
+
+    return cartao;
+  }
 
   function cadastrarPrato() {
 
@@ -178,6 +261,7 @@
           resposta.json().then(function (json) {
             console.log(json);
             alert("Prato cadastrado com sucesso!");
+            carregarPratos();
           });
         } else {
           alert("Erro ao cadastrar o prato (status " + resposta.status + ")");

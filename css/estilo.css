@@ -6,6 +6,16 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.pagina {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .card {
@@ -15,6 +25,118 @@ body {
     display: flex;
     gap: 32px;
     max-width: 700px;
+}
+
+.card-lista {
+    flex-direction: column;
+    gap: 16px;
+    width: 360px;
+    max-height: 620px;
+}
+
+.cabecalho-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cabecalho-lista .titulo {
+    flex: 1;
+}
+
+.selo-contagem {
+    background-color: #7a1f1f;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 4px 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.lista-pratos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.mensagem-vazia {
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.cartao-prato {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cartao-prato__principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cartao-prato__nome {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.cartao-prato__secundario {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: #888;
+}
+
+.cartao-prato__preco {
+    font-size: 14px;
+    font-weight: bold;
+    color: #7a1f1f;
+    white-space: nowrap;
+}
+
+.cartao-prato__descricao {
+    margin: 0;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.cartao-prato__rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.cartao-prato__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mini-tag {
+    background-color: #f0e6e6;
+    color: #7a1f1f;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.cartao-prato__codigo {
+    font-size: 11px;
+    color: #aaa;
 }
 
 .coluna-imagem {
