@@ -1,119 +1,121 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8"/>
-    <title>Cadastrar Prato</title>
-    <link rel="stylesheet" href="css/estilo.css"/>
-    <link rel="icon" type="image/png" href="assets/img/icon-pag.png">
+  <meta charset="UTF-8" />
+  <title>Cadastrar Prato</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="icon" type="image/png" href="assets/img/icon-pag.png">
 </head>
+
 <body>
-    <div class="pagina">
+  <div class="pagina">
     <div class="card">
-        <div class="coluna-imagem">
-            <!-- decorativo isso aqui -->
-            <div class="caixa-imagem">
-                <img src="assets/img/img_pendente.webp" alt="aaaaaaaaaaa">
-            </div>
-            <button type="button" class="botao-imagem">Adicionar imagem</button>     
+      <div class="coluna-imagem">
+        <!-- decorativo isso aqui -->
+        <div class="caixa-imagem">
+          <img src="assets/img/img_pendente.webp" alt="aaaaaaaaaaa">
+        </div>
+        <button type="button" class="botao-imagem">Adicionar imagem</button>
+      </div>
+
+      <form class="coluna-formulario" novalidate>
+        <h1 class="titulo">Cadastrar Prato</h1>
+        <input id="nomePrato" name="nome" type="text" placeholder="Nome do prato" class="campo campo-largo" />
+
+        <div class="linha">
+          <select id="categoriaPrato">
+            <option value="Categoria">Categoria</option>
+            <option value="1">Entrada</option>
+            <option value="2">Prato principal</option>
+            <option value="3">Sobremesa</option>
+            <option value="5">Acompanhamento</option>
+            <option value="6">Porção</option>
+            <option value="7">Lanche</option>
+          </select>
+
+          <input id="precoPrato" name="preco" step="0.01" min="0" type="number" placeholder="Preço" class="campo" />
         </div>
 
-        <form class="coluna-formulario" novalidate>
-            <h1 class="titulo">Cadastrar Prato</h1>
-            <input id="nomePrato" name="nome" type="text" placeholder="Nome do prato" class="campo campo-largo"/>
+        <input id="codigoPrato" name="codigo" type="text" placeholder="Código" class="campo campo-largo" disabled />
 
-            <div class="linha">
-                <select id="categoriaPrato" name="categoria" class="campo">
-                    <option selected disabled>Categoria</option>
-                    <option>Entrada</option>
-                    <option>Prato principal</option>
-                    <option>Sobremesa</option>
-                    <option>Acompanhamento</option>
-                    <option>Porção</option>
-                    <option>Lanche</option>
-                </select>
+        <h2 class="subtitulo">Porção</h2>
 
-                <input id="precoPrato" name="preco" step="0.01"  min="0" type="number" placeholder="Preço" class="campo"/>
-            </div>
+        <label class="opcao">
+          <input type="radio" id="porcaoIndividual" name="porcao" value="Individual" checked />
+          Individual
+        </label>
+        <label class="opcao">
+          <input type="radio" id="porcaoDuasPessoas" name="porcao" value="Duas pessoas" />
+          Duas pessoas
+        </label>
+        <label class="opcao">
+          <input type="radio" id="porcaoCompartilhar" name="porcao" value="Compartilhar" />
+          Compartilhar
+        </label>
 
-            <input id="codigoPrato" name="codigo" type="text" placeholder="Código" class="campo campo-largo" disabled/>
+        <textarea id="descricaoPrato" name="descricao" placeholder="Adicione uma descrição"
+          class="campo campo-largo descricao"></textarea>
 
-            <h2 class="subtitulo">Porção</h2>
+        <h2 class="subtitulo">Tags</h2>
+        <div class="grade-tags">
+          <label class="opcao">
+            <input id="tagNovidade" name="tags" value="Novidade" checked type="checkbox" />
+            Novidade
+          </label>
+          <label class="opcao">
+            <input id="tagVegetariano" name="tags" value="Vegetariano" type="checkbox" />
+            Vegetariano
+          </label>
+          <label class="opcao">
+            <input id="tagSemGluten" name="tags" value="Sem glúten" type="checkbox" />
+            Sem glúten
+          </label>
+          <label class="opcao">
+            <input id="tagPratoExecutivo" name="tags" value="Prato executivo" type="checkbox" />
+            Prato executivo
+          </label>
+          <label class="opcao">
+            <input id="tagPicante" name="tags" value="Picante" type="checkbox" />
+            Picante
+          </label>
+          <label class="opcao">
+            <input id="tagMaisVendido" name="tags" value="Mais vendido" type="checkbox" />
+            Mais vendido
+          </label>
+        </div>
 
-            <label class="opcao">
-                <input type="radio" id="porcaoIndividual" name="porcao" value="Individual" checked/>
-                Individual
-            </label>
-            <label class="opcao">
-                <input type="radio" id="porcaoDuasPessoas" name="porcao" value="Duas pessoas"/>
-                Duas pessoas
-            </label>
-            <label class="opcao">
-                <input type="radio" id="porcaoCompartilhar" name="porcao" value="Compartilhar"/>
-                Compartilhar
-            </label>
+        <div class="rodape">
+          <button type="reset" class="botao botao-cancelar">Cancelar</button>
+          <button type="button" class="botao botao-salvar" onclick="cadastrarPrato()">Salvar</button>
+        </div>
 
-            <textarea id="descricaoPrato" name="descricao" placeholder="Adicione uma descrição" class="campo campo-largo descricao"></textarea>
-
-            <h2 class="subtitulo">Tags</h2>
-            <div class="grade-tags">
-                <label class="opcao">
-                    <input id="tagNovidade" name="tags" value="Novidade" checked type="checkbox"/>
-                    Novidade
-                </label>
-                <label class="opcao">
-                    <input id="tagVegetariano" name="tags" value="Vegetariano" type="checkbox"/>
-                    Vegetariano
-                </label>
-                <label class="opcao">
-                    <input id="tagSemGluten" name="tags" value="Sem glúten" type="checkbox"/>
-                    Sem glúten
-                </label>
-                <label class="opcao">
-                    <input id="tagPratoExecutivo" name="tags" value="Prato executivo" type="checkbox"/>
-                    Prato executivo
-                </label>
-                <label class="opcao">
-                    <input id="tagPicante" name="tags" value="Picante" type="checkbox"/>
-                    Picante
-                </label>
-                <label class="opcao">
-                    <input id="tagMaisVendido" name="tags" value="Mais vendido" type="checkbox"/>
-                    Mais vendido
-                </label>
-            </div>
-
-            <div class="rodape">
-                <button type="reset" class="botao botao-cancelar">Cancelar</button>
-                <button type="button" class="botao botao-salvar" onclick="cadastrarPrato()">Salvar</button>
-            </div>
-
-        </form>
+      </form>
     </div>
 
     <div class="card card-lista">
-        <div class="cabecalho-lista">
-            <h1 class="titulo">Pratos cadastrados</h1>
-            <span class="selo-contagem" id="contagemPratos">-</span>
-        </div>
+      <div class="cabecalho-lista">
+        <h1 class="titulo">Pratos cadastrados</h1>
+        <span class="selo-contagem" id="contagemPratos">-</span>
+      </div>
 
-        <div class="lista-pratos" id="listaPratos">
-            <!-- os pratos vindos da API aparecem aqui -->
-        </div>
+      <div class="lista-pratos" id="listaPratos">
+        <!-- os pratos vindos da API aparecem aqui -->
+      </div>
     </div>
-    </div>
+  </div>
 
 </body>
+
 </html>
 
 <script>
-
   window.onload = function () {
-    document.getElementById("codigoPrato").value = Math.floor(1000 + Math.random() * 9000);
     carregarPratos();
   };
 
   function carregarPratos() {
-    fetch("http://localhost:8080/pratos")
+    fetch("http://localhost:8080/produtos")
       .then(function (resposta) {
         if (!resposta.ok) {
           throw new Error("Status " + resposta.status);
@@ -156,26 +158,20 @@
       currency: "BRL"
     });
 
-    var tagsArray = prato.tags ? prato.tags.split(",").map(function (tag) {
-      return tag.trim();
-    }) : [];
-
-    var tagsHtml = tagsArray.map(function (tag) {
-      return '<span class="mini-tag">' + tag + '</span>';
-    }).join("");
+    var statusTexto = prato.ativo ? "Ativo" : "Inativo";
 
     cartao.innerHTML =
       '<div class="cartao-prato__principal">' +
-        '<div>' +
-          '<h3 class="cartao-prato__nome">' + prato.nome + '</h3>' +
-          '<p class="cartao-prato__secundario">' + prato.categoria + ' &bull; ' + prato.porcao + '</p>' +
-        '</div>' +
-        '<span class="cartao-prato__preco">' + precoFormatado + '</span>' +
+      '<div>' +
+      '<h3 class="cartao-prato__nome">' + prato.nome + '</h3>' +
+      '<p class="cartao-prato__secundario">' + prato.categoriaNome + '</p>' +
+      '</div>' +
+      '<span class="cartao-prato__preco">' + precoFormatado + '</span>' +
       '</div>' +
       '<p class="cartao-prato__descricao">' + prato.descricao + '</p>' +
       '<div class="cartao-prato__rodape">' +
-        '<div class="cartao-prato__tags">' + tagsHtml + '</div>' +
-        '<span class="cartao-prato__codigo">#' + prato.codigo + '</span>' +
+      '<div class="cartao-prato__tags"><span class="mini-tag">' + statusTexto + '</span></div>' +
+      '<span class="cartao-prato__codigo">#' + prato.id + '</span>' +
       '</div>';
 
     return cartao;
@@ -186,71 +182,29 @@
     var nomePrato = document.getElementById("nomePrato").value;
     var categoriaPrato = document.getElementById("categoriaPrato").value;
     var precoPrato = document.getElementById("precoPrato").value;
-    var codigoPrato = document.getElementById("codigoPrato").value;
     var descricaoPrato = document.getElementById("descricaoPrato").value;
-
-    var porcaoIndividual = document.getElementById("porcaoIndividual");
-    var porcaoDuasPessoas = document.getElementById("porcaoDuasPessoas");
-    var porcaoCompartilhar = document.getElementById("porcaoCompartilhar");
-
-    var porcaoSelecionada = null;
-
-    if (porcaoIndividual.checked) {
-      porcaoSelecionada = porcaoIndividual.value;
-    } else if (porcaoDuasPessoas.checked) {
-      porcaoSelecionada = porcaoDuasPessoas.value;
-    } else if (porcaoCompartilhar.checked) {
-      porcaoSelecionada = porcaoCompartilhar.value;
-    }
-
-    var tags = [];
-
-    if (document.getElementById("tagNovidade").checked) {
-      tags.push("Novidade");
-    }
-    if (document.getElementById("tagVegetariano").checked) {
-      tags.push("Vegetariano");
-    }
-    if (document.getElementById("tagSemGluten").checked) {
-      tags.push("Sem glúten");
-    }
-    if (document.getElementById("tagPratoExecutivo").checked) {
-      tags.push("Prato executivo");
-    }
-    if (document.getElementById("tagPicante").checked) {
-      tags.push("Picante");
-    }
-    if (document.getElementById("tagMaisVendido").checked) {
-      tags.push("Mais vendido");
-    }
-
-    var tagsString = tags.join(", ");
 
     if (
       nomePrato.trim() === "" ||
       categoriaPrato === "Categoria" ||
       precoPrato === "" || precoPrato <= 0 ||
-      porcaoSelecionada == null ||
-      descricaoPrato.trim() === "" || descricaoPrato.length < 20 ||
-      tags.length === 0
+      descricaoPrato.trim() === "" || descricaoPrato.length < 20
     ) {
       alert("Preencha todos os campos corretamente para prosseguir");
       return;
     }
 
-    fetch("http://localhost:8080/pratos", {
+    fetch("http://localhost:8080/produtos", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
+        categoriaId: parseInt(categoriaPrato, 10),
         nome: nomePrato,
-        categoria: categoriaPrato,
-        preco: parseFloat(precoPrato),
-        codigo: parseInt(codigoPrato, 10),
-        porcao: porcaoSelecionada,
         descricao: descricaoPrato,
-        tags: tagsString
+        preco: parseFloat(precoPrato),
+        ativo: true
       })
     })
       .then(function (resposta) {
@@ -273,6 +227,4 @@
       });
 
   }
-
 </script>
-
