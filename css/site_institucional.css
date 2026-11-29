@@ -1,0 +1,81 @@
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overscroll-behavior: none;
+    background: #0d0e10;
+    color: #f9f9fb;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-overlay-gradient {
+  background: linear-gradient(
+    to top,
+    #0b0c0e 0%,
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+.hero-radial-vignette {
+  background: radial-gradient(
+    circle at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 55%,
+    rgba(11, 12, 14, 0.9) 100%
+  );
+}
+
+.hero-accent-text {
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    #fef3c7 50%,
+    rgba(251, 191, 36, 0.9) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-cta-primary {
+  background: linear-gradient(to right, #841818, #a32222, #c73434);
+}
+
+.hero-cta-primary:hover {
+  box-shadow: 0 0 30px rgba(163, 34, 34, 0.55);
+}
+
+.icon-filled-amber {
+  font-variation-settings: "FILL" 1;
+}
+
+.experience-section {
+  background: linear-gradient(to bottom, #0b0c0e, #121316, #0b0c0e);
+}
+
+.pillar-card {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
