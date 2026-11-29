@@ -1,0 +1,68 @@
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barras comparativas - Pratos Mais Vendidos */
+.dish-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dish-bar--hamburguer-hoje { width: 87.5%; }
+.dish-bar--hamburguer-ant { width: 65%; }
+
+.dish-bar--frango-hoje { width: 75%; }
+.dish-bar--frango-ant { width: 55%; }
+
+.dish-bar--batata-hoje { width: 55%; }
+.dish-bar--batata-ant { width: 40%; }
+
+.dish-bar--pizza-hoje { width: 45%; }
+.dish-bar--pizza-ant { width: 30%; }
+
+/* Barras verticais - Gráfico Diário */
+.chart-col-bar--carne-ontem { height: 57%; }
+.chart-col-bar--carne-hoje { height: 80%; }
+
+.chart-col-bar--frango-ontem { height: 47%; }
+.chart-col-bar--frango-hoje { height: 80%; }
+
+.chart-col-bar--batata-ontem { height: 35%; }
+.chart-col-bar--batata-hoje { height: 80%; }
+
+.chart-col-bar--tomate-ontem { height: 23%; }
+.chart-col-bar--tomate-hoje { height: 80%; }
+
+/* Barras verticais - Gráfico Semanal */
+.chart-col-bar--carne-sem-ant { height: 45%; }
+.chart-col-bar--carne-sem-atu { height: 90%; }
+
+.chart-col-bar--frango-sem-ant { height: 30%; }
+.chart-col-bar--frango-sem-atu { height: 60%; }
+
+.chart-col-bar--batata-sem-ant { height: 32%; }
+.chart-col-bar--batata-sem-atu { height: 64%; }
+
+.chart-col-bar--tomate-sem-ant { height: 20%; }
+.chart-col-bar--tomate-sem-atu { height: 40%; }

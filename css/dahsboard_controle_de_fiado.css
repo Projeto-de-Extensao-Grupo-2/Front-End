@@ -1,0 +1,37 @@
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barras de percentual de limite por cliente */
+.credit-bar-fill {
+  height: 100%;
+  background-color: var(--primary-container, #841818);
+  border-radius: 9999px;
+  transition: all 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.credit-bar--marcos { width: 98%; }
+.credit-bar--roberto { width: 90%; }
+.credit-bar--carlos { width: 60%; }
+.credit-bar--ana { width: 37%; }
+.credit-bar--fernando { width: 22%; }

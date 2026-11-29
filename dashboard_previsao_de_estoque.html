@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_standard" name="shell-type">
+  <title>Previsão de Estoque &amp; Insumos — Desenrola Bar &amp; Restaurante</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard_previsao_de_estoque.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      "darkMode": "class",
+      "theme": {
+        "extend": {
+          "colors": {
+            "secondary-fixed-dim": "#c8c6c9",
+            "on-secondary-fixed": "#1b1b1e",
+            "tertiary-fixed-dim": "#62df7d",
+            "on-primary-fixed": "#410003",
+            "on-secondary-container": "#656467",
+            "on-secondary": "#ffffff",
+            "primary-container": "#841818",
+            "surface-variant": "#e2e2e4",
+            "on-primary-fixed-variant": "#891c1b",
+            "inverse-on-surface": "#f0f0f2",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#47464a",
+            "on-background": "#1a1c1d",
+            "primary": "#620006",
+            "on-tertiary-fixed-variant": "#005320",
+            "tertiary-container": "#004f1f",
+            "surface-container-highest": "#e2e2e4",
+            "background": "#f9f9fb",
+            "outline-variant": "#dfbfbc",
+            "secondary-fixed": "#e4e1e5",
+            "tertiary": "#003613",
+            "on-tertiary-fixed": "#002109",
+            "tertiary-fixed": "#7ffc97",
+            "primary-fixed": "#ffdad6",
+            "surface-dim": "#d9dadc",
+            "error-container": "#ffdad6",
+            "secondary-container": "#e4e1e5",
+            "outline": "#8b716e",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#49c86a",
+            "surface": "#f9f9fb",
+            "primary-fixed-dim": "#ffb3ac",
+            "on-surface": "#1a1c1d",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9fb",
+            "inverse-surface": "#2f3132",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#ffb3ac",
+            "secondary": "#5f5e61",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f3f3f5",
+            "error": "#ba1a1a",
+            "surface-container": "#eeeef0",
+            "on-primary-container": "#ff9188",
+            "on-surface-variant": "#58413f",
+            "surface-container-high": "#e8e8ea",
+            "surface-tint": "#aa3430"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "margin-tablet": "1.5rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "2rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between">
+  <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+  <div class="h-16 mx-auto px-margin-desktop flex items-center justify-between gap-space-lg w-full">
+    <div class="flex items-center gap-space-md shrink-0">
+      <img alt="Desenrola Bar &amp; Restaurante Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Wej-jBC5eMa9BvT_USeGvL0jIC3PBcBie2yLbcI9vET1c6Dcbc5xv5KfBczTYNSvwBsZoeSHXMoqim-wg1sGwH4R615fBFG1yyRKSo2oxScr3S9MPidv05kRgs8hW9XkdyAQBnAO0A5pcFv73ohxi6WTcbDgBLEFhpz81hljuMtaNdAQWEQFhUc1uJ-AIfwo0_aZXixkBMApxTOJ3D0cXAYdHtQMzjipW_nAB9Ie-IbmBcoA5Q7RHw3d0L">
+      <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold hidden sm:inline-block">Desenrola Bar &amp; Restaurante</span>
+    </div>
+
+    <nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded-lg shadow-sm">
+      <a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all rounded-lg" data-path="dashboard_gestao_executiva" href="dashboard_gestao_executiva.html">Dashboard de Gestão</a>
+      <a aria-current="page" class="px-space-md py-space-sm transition-all bg-primary-container text-on-primary font-bold rounded-lg shadow-sm" data-path="dashboard_previsao_de_estoque" href="dashboard_previsao_de_estoque.html">Previsão de Estoque</a>
+      <a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all rounded-lg" data-path="cadastro_de_pratos" href="cadastro_de_pratos.html">Cadastro de Pratos</a>
+      <a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all rounded-lg" data-path="dashboard_controle_de_fiado" href="dashboard_controle_de_fiado.html">Controle de Fiado</a>
+    </nav>
+
+    <div class="flex items-center gap-space-md shrink-0">
+      <div class="hidden md:flex flex-col text-right">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">05 de Setembro • 20:45 • Turno Noite</span>
+        <span class="font-body-sm text-body-sm text-on-surface font-medium">Carlos Eduardo / Gerente Operacional</span>
+      </div>
+      <button type="button" onclick="if ('speechSynthesis' in window) { if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); } else { const text = 'Painel Desktop de Previsão de Estoque e Insumos - Desenrola Bar &amp; Restaurante. 05 de Setembro, Turno Noite. Principais indicadores: 126 unidades de pratos vendidos hoje, alta de 18% em relação à média. 48 quilos de insumos sugeridos para amanhã, giro projetado de 41%. 132 quilos na projeção da semana inteira. Pratos mais vendidos hoje versus quarta anterior: Primeiro, Hambúrguer da Casa: 35 unidades hoje versus 26 na quarta anterior, aumento de 34,6%. Segundo, Frango Grelhado Nobre: 30 unidades hoje versus 22 anterior, aumento de 36,4%. Terceiro, Batata Rústica Especial: 22 unidades hoje versus 16 anterior, aumento de 37,5%. Quarto, Pizza Artesanal: 18 unidades hoje versus 12 anterior, aumento de 50%. Lista de compras recomendada calculada automaticamente: Para hoje: 14 quilos, sendo Pão brioche 6kg, queijo mussarela 5kg e óleo especial 3kg. Para amanhã: 48 quilos, sendo Carne bovina especial 12kg, peito de frango nobre 12kg, batata rústica 12kg e tomate italiano 12kg. Semana completa: 132 quilos no total com entrega escalonada. Gráfico comparativo de consumo diário: carne bovina de 8,5 para 12kg, peito de frango de 7 para 12kg, batata de 5,2 para 12kg, tomate de 3,4 para 12kg. Previsão calibrada com 98,4% de precisão.'; const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; u.rate = 0.95; window.speechSynthesis.speak(u); } }" aria-label="Ouvir descrição da página" title="Ouvir conteúdo da página" class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-stone-700 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-xl">accessibility_new</span>
+      </button>
+      <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <main class="w-full pt-16 flex-1 bg-surface">
+    <div class="w-full max-w-[1440px] mx-auto px-gutter-desktop py-space-lg">
+      <div class="flex flex-col w-full">
+        <!-- Sub-Header / Top Control Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg mb-space-xl">
+          <div>
+            <div class="flex items-center gap-space-sm mb-1.5"></div>
+            <h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-bold">Previsão de Estoque &amp; Insumos</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-2xl">Cálculo automatizado pelo giro de pratos vendidos (ontem e semana anterior), sem contagem manual ou cadastros manuais.</p>
+          </div>
+          <div class="flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl shadow-sm self-start lg:self-auto">
+            <div class="flex items-center gap-space-xs px-3.5 py-2 rounded-lg text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+              <span class="font-label-md text-label-md font-semibold text-on-surface">05 de Setembro • Turno Noite</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Big Metric Cards (Turnover & Demand) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
+          <!-- Metric 1 -->
+          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Pratos Vendidos Hoje</span>
+                <div class="flex items-baseline gap-2 mt-2">
+                  <span class="font-display-lg text-display-lg text-on-surface font-extrabold tracking-tight">126</span>
+                  <span class="font-body-md text-body-md text-on-surface-variant font-medium">unidades</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[26px]">restaurant</span>
+              </div>
+            </div>
+            <div class="mt-space-md pt-space-sm flex items-center gap-2 text-tertiary font-label-sm text-label-sm">
+              <span class="material-symbols-outlined text-[16px]">trending_up</span>
+              <span class="font-semibold">+18% em relação à média da semana</span>
+            </div>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Insumos p/ Amanhã</span>
+                <div class="flex items-baseline gap-2 mt-2">
+                  <span class="font-display-lg text-display-lg text-on-surface font-extrabold tracking-tight">48</span>
+                  <span class="font-body-md text-body-md text-on-surface-variant font-medium">kg sugeridos</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[26px]">local_shipping</span>
+              </div>
+            </div>
+            <div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+              <div class="flex items-center gap-1.5 text-tertiary font-semibold">
+                <span class="material-symbols-outlined text-[16px]">trending_up</span>
+                <span>Giro projetado +41%</span>
+              </div>
+              <span class="font-semibold underline cursor-pointer text-on-surface hover:text-primary transition-colors" onclick="document.getElementById('compra-amanha').scrollIntoView({behavior: 'smooth'})">Ver lista detalhada →</span>
+            </div>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Projeção P/ Semana Inteira</span>
+                <div class="flex items-baseline gap-2 mt-2">
+                  <span class="font-display-lg text-display-lg text-on-surface font-extrabold tracking-tight">132</span>
+                  <span class="font-body-md text-body-md text-on-surface-variant font-medium">kg no total</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[26px]">inventory_2</span>
+              </div>
+            </div>
+            <div class="mt-space-md pt-space-sm flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+              <span class="material-symbols-outlined text-[16px]">history</span>
+              <span>Ajustado pelo histórico de 4 sextas-feiras</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Central Work Area: 2 Spacious Transparent Panels -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+          <!-- Panel 1: Pratos Mais Vendidos & Impacto no Estoque (5 Cols) -->
+          <section class="xl:col-span-5 flex flex-col gap-space-lg">
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col h-full">
+              <div class="flex items-center justify-between pb-space-sm mb-space-md">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary text-[24px]">leaderboard</span>
+                  <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Pratos Mais Vendidos</h2>
+                </div>
+                <span class="font-label-sm text-label-sm px-2.5 py-1 bg-surface-container text-on-surface rounded-md font-semibold">Hoje vs. Quarta anterior</span>
+              </div>
+
+              <!-- Explanatory Friendly Highlight -->
+              <div class="p-space-md bg-surface-container-low rounded-xl mb-space-lg flex items-start gap-space-sm">
+                <span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">insights</span>
+                <div class="text-on-surface-variant font-body-sm text-body-sm">
+                  <strong class="text-on-surface font-semibold">Demanda esperada para amanhã:</strong>
+                  +41% de giro com base no histórico do mesmo dia da semana anterior. Não é preciso conferir armários manualmente.
+                </div>
+              </div>
+
+              <!-- Dishes List -->
+              <div class="space-y-space-md flex-1">
+                <!-- Dish 1: Hambúrguer da Casa -->
+                <div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-space-sm">
+                    <div class="flex items-center gap-space-sm min-w-0">
+                      <div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center font-headline-sm text-headline-sm font-bold text-primary shadow-xs flex-shrink-0">1</div>
+                      <div class="truncate">
+                        <h3 class="font-label-lg text-label-lg text-on-surface font-bold truncate">Hambúrguer da Casa</h3>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Consumo direto: Blend bovino e pão brioche</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-bold text-label-sm">+34.6%</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 pt-1 border-t border-outline-variant/20">
+                    <div class="flex items-center gap-2 text-label-sm">
+                      <span class="w-20 text-on-surface font-semibold flex-shrink-0">Hoje</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-primary dish-bar-fill dish-bar--hamburguer-hoje"></div>
+                      </div>
+                      <span class="w-14 text-right font-bold text-primary flex-shrink-0">35 un.</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+                      <span class="w-20 font-medium flex-shrink-0">Quarta ant.</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-secondary/40 dish-bar-fill dish-bar--hamburguer-ant"></div>
+                      </div>
+                      <span class="w-14 text-right font-medium text-on-surface-variant flex-shrink-0">26 un.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dish 2: Frango Grelhado Nobre -->
+                <div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-space-sm">
+                    <div class="flex items-center gap-space-sm min-w-0">
+                      <div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center font-headline-sm text-headline-sm font-bold text-primary shadow-xs flex-shrink-0">2</div>
+                      <div class="truncate">
+                        <h3 class="font-label-lg text-label-lg text-on-surface font-bold truncate">Frango Grelhado Nobre</h3>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Consumo direto: Peito de frango temperado</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-bold text-label-sm">+36.4%</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 pt-1 border-t border-outline-variant/20">
+                    <div class="flex items-center gap-2 text-label-sm">
+                      <span class="w-20 text-on-surface font-semibold flex-shrink-0">Hoje</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-primary dish-bar-fill dish-bar--frango-hoje"></div>
+                      </div>
+                      <span class="w-14 text-right font-bold text-primary flex-shrink-0">30 un.</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+                      <span class="w-20 font-medium flex-shrink-0">Quarta ant.</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-secondary/40 dish-bar-fill dish-bar--frango-ant"></div>
+                      </div>
+                      <span class="w-14 text-right font-medium text-on-surface-variant flex-shrink-0">22 un.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dish 3: Batata Rústica Especial -->
+                <div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-space-sm">
+                    <div class="flex items-center gap-space-sm min-w-0">
+                      <div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center font-headline-sm text-headline-sm font-bold text-primary shadow-xs flex-shrink-0">3</div>
+                      <div class="truncate">
+                        <h3 class="font-label-lg text-label-lg text-on-surface font-bold truncate">Batata Rústica Especial</h3>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Consumo direto: Batata selecionada e óleo</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-bold text-label-sm">+37.5%</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 pt-1 border-t border-outline-variant/20">
+                    <div class="flex items-center gap-2 text-label-sm">
+                      <span class="w-20 text-on-surface font-semibold flex-shrink-0">Hoje</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-primary dish-bar-fill dish-bar--batata-hoje"></div>
+                      </div>
+                      <span class="w-14 text-right font-bold text-primary flex-shrink-0">22 un.</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+                      <span class="w-20 font-medium flex-shrink-0">Quarta ant.</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-secondary/40 dish-bar-fill dish-bar--batata-ant"></div>
+                      </div>
+                      <span class="w-14 text-right font-medium text-on-surface-variant flex-shrink-0">16 un.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dish 4: Pizza Artesanal -->
+                <div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-space-sm">
+                    <div class="flex items-center gap-space-sm min-w-0">
+                      <div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center font-headline-sm text-headline-sm font-bold text-primary shadow-xs flex-shrink-0">4</div>
+                      <div class="truncate">
+                        <h3 class="font-label-lg text-label-lg text-on-surface font-bold truncate">Pizza Artesanal</h3>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Consumo direto: Molho de tomate e queijo</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-bold text-label-sm">+50.0%</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 pt-1 border-t border-outline-variant/20">
+                    <div class="flex items-center gap-2 text-label-sm">
+                      <span class="w-20 text-on-surface font-semibold flex-shrink-0">Hoje</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-primary dish-bar-fill dish-bar--pizza-hoje"></div>
+                      </div>
+                      <span class="w-14 text-right font-bold text-primary flex-shrink-0">18 un.</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+                      <span class="w-20 font-medium flex-shrink-0">Quarta ant.</span>
+                      <div class="flex-1 bg-surface-container-highest/60 rounded-full h-3 overflow-hidden flex">
+                        <div class="bg-secondary/40 dish-bar-fill dish-bar--pizza-ant"></div>
+                      </div>
+                      <span class="w-14 text-right font-medium text-on-surface-variant flex-shrink-0">12 un.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 2: Lista de Compras Recomendada (Calculada Automaticamente) (7 Cols) -->
+          <section class="xl:col-span-7 flex flex-col gap-space-lg">
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col h-full">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-sm mb-space-md">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary text-[24px]">shopping_cart_checkout</span>
+                  <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Lista de Compras Recomendada</h2>
+                </div>
+                <span class="font-label-sm text-label-sm px-2.5 py-1 bg-surface-container text-on-surface font-semibold rounded-md flex items-center gap-1 self-start sm:self-auto">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  Sem contagem manual necessária
+                </span>
+              </div>
+
+              <!-- Sub Columns: Hoje vs Amanhã vs Semana Completa -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-lg" id="compra-amanha">
+                <!-- Column 1: Para Hoje -->
+                <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between border-l-2 border-primary">
+                  <div>
+                    <div class="flex items-center justify-between mb-space-md">
+                      <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-primary flex-shrink-0"></span>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Para Hoje</h3>
+                      </div>
+                      <span class="font-headline-sm text-headline-sm text-primary font-bold px-2 py-0.5 bg-surface-container-lowest rounded-md flex-shrink-0">14 kg</span>
+                    </div>
+                    <div class="space-y-space-sm">
+                      <label class="flex items-start gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface transition-colors">
+                        <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary flex-shrink-0" type="checkbox">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex justify-between items-start gap-2">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Pão Brioche Artesanal</span>
+                            <span class="font-label-md text-label-md font-bold text-primary flex-shrink-0 whitespace-nowrap">6 kg</span>
+                          </div>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Estoque crítico (Turno)</span>
+                        </div>
+                      </label>
+
+                      <label class="flex items-start gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface transition-colors">
+                        <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary flex-shrink-0" type="checkbox">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex justify-between items-start gap-2">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Queijo Mussarela</span>
+                            <span class="font-label-md text-label-md font-bold text-primary flex-shrink-0 whitespace-nowrap">5 kg</span>
+                          </div>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Demanda noturna alta</span>
+                        </div>
+                      </label>
+
+                      <label class="flex items-start gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface transition-colors">
+                        <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary flex-shrink-0" type="checkbox">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex justify-between items-start gap-2">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Óleo Especial Fritura</span>
+                            <span class="font-label-md text-label-md font-bold text-primary flex-shrink-0 whitespace-nowrap">3 kg</span>
+                          </div>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Giro da Batata Rústica</span>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-space-md pt-space-xs text-right">
+                    <span class="font-label-sm text-label-sm text-primary font-semibold flex items-center justify-end gap-1">
+                      <span class="material-symbols-outlined text-[16px]">bolt</span>
+                      Reposição urgente hoje
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Column 2: Para Amanhã -->
+                <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-space-md">
+                      <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-primary-container flex-shrink-0"></span>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Para Amanhã</h3>
+                      </div>
+                      <span class="font-headline-sm text-headline-sm text-primary font-bold px-2 py-0.5 bg-surface-container-lowest rounded-md flex-shrink-0">48 kg</span>
+                    </div>
+                    <div class="space-y-space-sm">
+                      <label class="flex items-start gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface transition-colors">
+                        <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary flex-shrink-0" type="checkbox">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex justify-between items-start gap-2">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Carne Bovina Especial</span>
+                            <span class="font-label-md text-label-md font-bold text-primary flex-shrink-0 whitespace-nowrap">12 kg</span>
+                          </div>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Giro do Hambúrguer</span>
+                        </div>
+                      </label>
+
+                      <label class="flex items-start gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface transition-colors">
+                        <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary flex-shrink-0" type="checkbox">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex justify-between items-start gap-2">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Peito de Frango Nobre</span>
+                            <span class="font-label-md text-label-md font-bold text-primary flex-shrink-0 whitespace-nowrap">12 kg</span>
+                          </div>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Giro Frango Grelhado</span>
+                        </div>
+                      </label>
+
+                      <label class="flex items-start gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface transition-colors">
+                        <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary flex-shrink-0" type="checkbox">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex justify-between items-start gap-2">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Batata Rústica Especial</span>
+                            <span class="font-label-md text-label-md font-bold text-primary flex-shrink-0 whitespace-nowrap">12 kg</span>
+                          </div>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Giro Batata Rústica</span>
+                        </div>
+                      </label>
+
+                      <label class="flex items-start gap-space-sm p-2.5 rounded-lg bg-surface-container-lowest cursor-pointer hover:bg-surface transition-colors">
+                        <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary flex-shrink-0" type="checkbox">
+                        <div class="flex-1 min-w-0">
+                          <div class="flex justify-between items-start gap-2">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">Tomate / Molho Rústico</span>
+                            <span class="font-label-md text-label-md font-bold text-primary flex-shrink-0 whitespace-nowrap">12 kg</span>
+                          </div>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Giro Molhos e Guarnições</span>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-space-md pt-space-xs text-right">
+                    <span class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center justify-end gap-1">
+                      <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                      Tudo selecionado p/ amanhã
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Column 3: Semana Completa -->
+                <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-space-md">
+                      <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-secondary flex-shrink-0"></span>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Semana Completa</h3>
+                      </div>
+                      <span class="font-headline-sm text-headline-sm text-on-surface font-bold px-2 py-0.5 bg-surface-container-lowest rounded-md flex-shrink-0">132 kg</span>
+                    </div>
+                    <div class="space-y-space-sm">
+                      <div class="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="material-symbols-outlined text-on-surface-variant text-[18px] flex-shrink-0">package_2</span>
+                          <div class="min-w-0">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface block leading-tight">Carne Bovina Especial</span>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Estimativa 7 dias</span>
+                          </div>
+                        </div>
+                        <span class="font-headline-sm text-headline-sm font-bold text-on-surface flex-shrink-0 whitespace-nowrap ml-1">50 kg</span>
+                      </div>
+
+                      <div class="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="material-symbols-outlined text-on-surface-variant text-[18px] flex-shrink-0">package_2</span>
+                          <div class="min-w-0">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface block leading-tight">Peito de Frango Nobre</span>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Estimativa 7 dias</span>
+                          </div>
+                        </div>
+                        <span class="font-headline-sm text-headline-sm font-bold text-on-surface flex-shrink-0 whitespace-nowrap ml-1">30 kg</span>
+                      </div>
+
+                      <div class="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="material-symbols-outlined text-on-surface-variant text-[18px] flex-shrink-0">package_2</span>
+                          <div class="min-w-0">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface block leading-tight">Batata Rústica Especial</span>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Estimativa 7 dias</span>
+                          </div>
+                        </div>
+                        <span class="font-headline-sm text-headline-sm font-bold text-on-surface flex-shrink-0 whitespace-nowrap ml-1">32 kg</span>
+                      </div>
+
+                      <div class="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="material-symbols-outlined text-on-surface-variant text-[18px] flex-shrink-0">package_2</span>
+                          <div class="min-w-0">
+                            <span class="font-label-lg text-label-lg font-semibold text-on-surface block leading-tight">Tomate Italiano Selecionado</span>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Estimativa 7 dias</span>
+                          </div>
+                        </div>
+                        <span class="font-headline-sm text-headline-sm font-bold text-on-surface flex-shrink-0 whitespace-nowrap ml-1">20 kg</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-space-md pt-space-xs text-right">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant block">Entrega escalonada</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Comparative Evolution Table -->
+              <div class="mt-auto bg-surface-container-low rounded-xl p-space-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs mb-space-md">
+                  <div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Evolução Comparativa de Consumo</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Volume consolidado por insumo crítico com projeção de demanda diária e semanal</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-container-lowest p-1 rounded-lg border border-outline-variant/30">
+                    <button id="tab-diario-btn" type="button" onclick="document.getElementById('view-diario').classList.remove('hidden'); document.getElementById('view-semanal').classList.add('hidden'); this.className='px-3 py-1 rounded-md text-label-sm font-semibold bg-primary text-on-primary shadow-xs transition-all'; document.getElementById('tab-semanal-btn').className='px-3 py-1 rounded-md text-label-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all';" class="px-3 py-1 rounded-md text-label-sm font-semibold bg-primary text-on-primary shadow-xs transition-all">Diário (Ontem vs Hoje)</button>
+                    <button id="tab-semanal-btn" type="button" onclick="document.getElementById('view-semanal').classList.remove('hidden'); document.getElementById('view-diario').classList.add('hidden'); this.className='px-3 py-1 rounded-md text-label-sm font-semibold bg-primary text-on-primary shadow-xs transition-all'; document.getElementById('tab-diario-btn').className='px-3 py-1 rounded-md text-label-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all';" class="px-3 py-1 rounded-md text-label-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all">Semanal (Anterior vs Atual)</button>
+                  </div>
+                </div>
+
+                <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-xs">
+                  <!-- View Diário -->
+                  <div id="view-diario" class="flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-outline-variant/20">
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Comparativo Diário por Insumo (kg)</span>
+                      <div class="flex flex-wrap items-center gap-3">
+                        <span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface font-medium"><span class="w-3 h-3 rounded bg-secondary/35"></span> Ontem (3.4 - 8.5 kg)</span>
+                        <span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface font-medium"><span class="w-3 h-3 rounded bg-primary"></span> Hoje (12.0 kg sugerido)</span>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-xs">
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+41.2%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">8.5</span>
+                            <div class="w-full bg-secondary/35 rounded-t-md transition-all chart-col-bar--carne-ontem"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">12.0</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--carne-hoje"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Carne Bovina</span>
+                          <span class="text-[11px] text-on-surface-variant font-medium">8.5kg → 12.0kg</span>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+71.4%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">7.0</span>
+                            <div class="w-full bg-secondary/35 rounded-t-md transition-all chart-col-bar--frango-ontem"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">12.0</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--frango-hoje"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Peito de Frango</span>
+                          <span class="text-[11px] text-on-surface-variant font-medium">7.0kg → 12.0kg</span>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+130.8%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">5.2</span>
+                            <div class="w-full bg-secondary/35 rounded-t-md transition-all chart-col-bar--batata-ontem"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">12.0</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--batata-hoje"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Batata Especial</span>
+                          <span class="text-[11px] text-on-surface-variant font-medium">5.2kg → 12.0kg</span>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+252.9%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">3.4</span>
+                            <div class="w-full bg-secondary/35 rounded-t-md transition-all chart-col-bar--tomate-ontem"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">12.0</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--tomate-hoje"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Tomate Italiano</span>
+                          <span class="text-[11px] text-on-surface-variant font-medium">3.4kg → 12.0kg</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- View Semanal -->
+                  <div id="view-semanal" class="hidden flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-outline-variant/20">
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Comparativo Semanal Consolidado (Total 132 kg)</span>
+                      <div class="flex flex-wrap items-center gap-3">
+                        <span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface font-medium"><span class="w-3 h-3 rounded bg-secondary/40"></span> Semana Anterior (66 kg)</span>
+                        <span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface font-medium"><span class="w-3 h-3 rounded bg-primary"></span> Semana Atual (132 kg)</span>
+                        <span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary font-bold px-2 py-0.5 rounded-full bg-tertiary/10"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> +100% Projeção Consolidada</span>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-xs">
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+100%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">25kg</span>
+                            <div class="w-full bg-secondary/40 rounded-t-md transition-all chart-col-bar--carne-sem-ant"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">50kg</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--carne-sem-atu"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Carne Bovina</span>
+                          <span class="text-[11px] text-primary font-bold">25 → 50 kg</span>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+100%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">15kg</span>
+                            <div class="w-full bg-secondary/40 rounded-t-md transition-all chart-col-bar--frango-sem-ant"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">30kg</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--frango-sem-atu"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Peito de Frango</span>
+                          <span class="text-[11px] text-primary font-bold">15 → 30 kg</span>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+100%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">16kg</span>
+                            <div class="w-full bg-secondary/40 rounded-t-md transition-all chart-col-bar--batata-sem-ant"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">32kg</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--batata-sem-atu"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Batata Especial</span>
+                          <span class="text-[11px] text-primary font-bold">16 → 32 kg</span>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col items-center p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full mb-2">+100%</span>
+                        <div class="h-36 w-full flex items-end justify-center gap-2 pb-2 border-b border-outline-variant/30">
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-medium text-on-surface-variant">10kg</span>
+                            <div class="w-full bg-secondary/40 rounded-t-md transition-all chart-col-bar--tomate-sem-ant"></div>
+                          </div>
+                          <div class="flex flex-col items-center gap-1 w-1/3 max-w-[28px] h-full justify-end">
+                            <span class="text-[11px] font-bold text-primary">20kg</span>
+                            <div class="w-full bg-primary rounded-t-md transition-all shadow-xs chart-col-bar--tomate-sem-atu"></div>
+                          </div>
+                        </div>
+                        <div class="mt-2 text-center">
+                          <span class="font-label-sm text-label-sm font-semibold text-on-surface block leading-tight">Tomate Italiano</span>
+                          <span class="text-[11px] text-primary font-bold">10 → 20 kg</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-space-md pt-space-xs border-t border-outline-variant/20 flex flex-wrap items-center justify-between text-label-sm text-on-surface-variant gap-2">
+                    <span class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px] text-primary">auto_graph</span>
+                      Todos os 4 insumos apresentaram taxa sincronizada de giro de <strong>+41.2%</strong> hoje e <strong>+100%</strong> semanal.
+                    </span>
+                    <span class="text-tertiary font-semibold flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[16px]">verified</span>
+                      Previsão calibrada com precisão de 98.4%
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Micro-interaction for Dispatch Action -->
+        <script>
+          const btnOrderDispatch = document.getElementById('btnOrderDispatch');
+          if (btnOrderDispatch) {
+            btnOrderDispatch.addEventListener('click', function() {
+              const btn = this;
+              const originalText = btn.innerHTML;
+              btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Disparando aos fornecedores...</span>';
+              btn.classList.add('opacity-80', 'pointer-events-none');
+              
+              setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span><span>Pedido Enviado com Sucesso!</span>';
+                btn.classList.remove('bg-primary-container', 'opacity-80');
+                btn.classList.add('bg-tertiary', 'text-on-tertiary');
+                
+                setTimeout(() => {
+                  btn.innerHTML = originalText;
+                  btn.classList.remove('bg-tertiary', 'text-on-tertiary', 'pointer-events-none');
+                  btn.classList.add('bg-primary-container');
+                }, 3500);
+              }, 1200);
+            });
+          }
+        </script>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(0,0,0,0.02)]">
+    <div class="h-12 w-full max-w-[1440px] mx-auto px-gutter-desktop flex items-center justify-between">
+      <div class="flex items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+        <span>© 2025 Desenrola Bar &amp; Restaurante. Todos os direitos reservados.</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline text-on-surface font-medium">Ambiente Seguro &amp; Auditado</span>
+      </div>
+      <div class="flex items-center gap-space-md font-label-sm text-label-sm text-on-surface-variant">
+        <span class="hover:text-primary transition-colors cursor-pointer">© 2025 Desenrola Bar &amp; Restaurante. Todos os direitos reservados.</span>
+        <span>•</span>
+        <span class="font-mono text-on-surface">v2.8.4</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

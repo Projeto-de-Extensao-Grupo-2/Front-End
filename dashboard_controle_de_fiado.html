@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_standard" name="shell-type">
+  <title>Controle de Fiado - Clientes &amp; Saldos — Desenrola Bar &amp; Restaurante</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dahsboard_controle_de_fiado.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      "darkMode": "class",
+      "theme": {
+        "extend": {
+          "colors": {
+            "background": "#f9f9fb",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#2f3132",
+            "primary-fixed": "#ffdad6",
+            "on-tertiary-fixed-variant": "#005320",
+            "surface": "#f9f9fb",
+            "primary": "#620006",
+            "surface-variant": "#e2e2e4",
+            "on-tertiary-fixed": "#002109",
+            "on-surface-variant": "#58413f",
+            "outline-variant": "#dfbfbc",
+            "outline": "#8b716e",
+            "secondary-container": "#e4e1e5",
+            "on-tertiary-container": "#49c86a",
+            "surface-container-low": "#f3f3f5",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#c8c6c9",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#891c1b",
+            "surface-container-highest": "#e2e2e4",
+            "secondary": "#5f5e61",
+            "surface-container": "#eeeef0",
+            "surface-dim": "#d9dadc",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#f0f0f2",
+            "on-secondary-fixed-variant": "#47464a",
+            "tertiary-fixed": "#7ffc97",
+            "tertiary-container": "#004f1f",
+            "tertiary-fixed-dim": "#62df7d",
+            "inverse-primary": "#ffb3ac",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#e4e1e5",
+            "surface-container-high": "#e8e8ea",
+            "primary-fixed-dim": "#ffb3ac",
+            "tertiary": "#003613",
+            "on-background": "#1a1c1d",
+            "on-primary-fixed": "#410003",
+            "error": "#ba1a1a",
+            "on-primary-container": "#ff9188",
+            "on-secondary-container": "#656467",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f9f9fb",
+            "on-secondary-fixed": "#1b1b1e",
+            "surface-tint": "#aa3430",
+            "on-surface": "#1a1c1d",
+            "primary-container": "#841818"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-desktop": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin-tablet": "1.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col">
+  <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+  <div class="h-16 mx-auto px-margin-desktop flex items-center justify-between gap-space-lg w-full">
+    <div class="flex items-center gap-space-md shrink-0">
+      <img alt="Desenrola Bar &amp; Restaurante Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Wej-jBC5eMa9BvT_USeGvL0jIC3PBcBie2yLbcI9vET1c6Dcbc5xv5KfBczTYNSvwBsZoeSHXMoqim-wg1sGwH4R615fBFG1yyRKSo2oxScr3S9MPidv05kRgs8hW9XkdyAQBnAO0A5pcFv73ohxi6WTcbDgBLEFhpz81hljuMtaNdAQWEQFhUc1uJ-AIfwo0_aZXixkBMApxTOJ3D0cXAYdHtQMzjipW_nAB9Ie-IbmBcoA5Q7RHw3d0L">
+      <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold hidden sm:inline-block">Desenrola Bar &amp; Restaurante</span>
+    </div>
+
+    <nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded-lg shadow-sm">
+      <a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all rounded-lg" data-path="dashboard_gestao_executiva" href="dashboard_gestao_executiva.html">Dashboard de Gestão</a>
+      <a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all rounded-lg" data-path="dashboard_previsao_de_estoque" href="dashboard_previsao_de_estoque.html">Previsão de Estoque</a>
+      <a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all rounded-lg" data-path="cadastro_de_pratos" href="cadastro_de_pratos.html">Cadastro de Pratos</a>
+      <a aria-current="page" class="px-space-md py-space-sm transition-all bg-primary-container text-on-primary font-bold rounded-lg shadow-sm" data-path="dashboard_controle_de_fiado" href="dashboard_controle_de_fiado.html">Controle de Fiado</a>
+    </nav>
+
+    <div class="flex items-center gap-space-md shrink-0">
+      <div class="hidden md:flex flex-col text-right">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">05 de Setembro • 20:45 • Turno Noite</span>
+        <span class="font-body-sm text-body-sm text-on-surface font-medium">Carlos Eduardo / Gerente Operacional</span>
+      </div>
+      <button type="button" onclick="if ('speechSynthesis' in window) { if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); } else { const texto = 'Painel Desktop de Controle de Fiado, Desenrola Bar &amp; Restaurante. Total em aberto de R$ 615,00 em 5 clientes ativos. 2 clientes próximos ao limite de R$ 200,00. Recebimentos no mês totalizam R$ 1.840,00, com aumento de 14% em relação ao mês anterior. Clientes na caderneta: Marcos Paulo Mendes, CPF final 889-10, devendo há 35 dias, saldo de R$ 195,00, 98% do limite. Roberto Albuquerque, devendo há 22 dias, saldo de R$ 180,00, 90% do limite. Carlos Eduardo Silveira, devendo há 12 dias, saldo de R$ 120,00. Ana Beatriz Nogueira, devendo há 4 dias, saldo de R$ 75,00. Fernando Souza, primeiro consumo hoje, saldo de R$ 45,00. Últimas quitações recebidas: Juliana Prado pagou R$ 200,00 via Pix. Lucas Silveira pagou R$ 80,00 no débito. Bruno Monteiro pagou R$ 150,00 em dinheiro.'; const u = new SpeechSynthesisUtterance(texto); u.lang = 'pt-BR'; window.speechSynthesis.speak(u); } }" aria-label="Ouvir descrição da página" title="Ouvir conteúdo da página" class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-stone-700 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-xl">accessibility_new</span>
+      </button>
+      <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <main class="w-full pt-16 flex-1 bg-surface">
+    <div class="max-w-7xl mx-auto px-margin-desktop py-space-lg">
+      <div class="flex flex-col w-full">
+        <!-- Header & Page Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-xl">
+          <div class="space-y-space-xs">
+            <div class="flex items-center gap-space-sm text-on-surface-variant">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Módulo Financeiro • Salão</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary">Sincronizado Agora</span>
+            </div>
+            <h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-bold">
+              Controle de Fiado - Clientes &amp; Saldos
+            </h1>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              Gestão de caderneta do salão, limite de crédito pré-aprovado por cliente e histórico de pagamentos.
+            </p>
+          </div>
+
+          <!-- Right Header Actions -->
+          <div class="flex items-center gap-space-md shrink-0">
+            <button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant transition-all font-label-md text-label-md shadow-sm" type="button">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant">file_download</span>
+              Exportar Relatório
+            </button>
+            <button class="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-all font-label-md text-label-md shadow-md" type="button">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              + Novo Cliente
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-desktop mb-space-xl lg:grid-cols-3">
+          <!-- KPI 1 -->
+          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500 pointer-events-none"></div>
+            <div class="flex items-center justify-between mb-space-sm">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Total em Aberto</span>
+              <div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-space-xs mb-space-xs">
+              <span class="font-display-lg text-display-lg text-primary font-bold tracking-tight">R$ 615,00</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+              Caderneta ativa • 5 clientes ativos
+            </div>
+          </div>
+
+          <!-- KPI 2 -->
+          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-error/5 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500 pointer-events-none"></div>
+            <div class="flex items-center justify-between mb-space-sm">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Saldo Devedor</span>
+              <div class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center text-error">
+                <span class="material-symbols-outlined text-[18px]">group</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-space-xs mb-space-xs">
+              <span class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight">5</span>
+              <span class="font-label-md text-label-md text-on-surface-variant font-semibold">clientes</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-error font-body-sm text-body-sm font-medium">
+              <span class="material-symbols-outlined text-[14px]">warning</span>
+              2 clientes no teto limite de R$ 200
+            </div>
+          </div>
+
+          <!-- KPI 4 -->
+          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-tertiary-fixed/30 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500 pointer-events-none"></div>
+            <div class="flex items-center justify-between mb-space-sm">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Recebimentos no Mês</span>
+              <div class="w-8 h-8 rounded-lg bg-tertiary-fixed-dim/40 flex items-center justify-center text-tertiary">
+                <span class="material-symbols-outlined text-[18px]">payments</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-space-xs mb-space-xs">
+              <span class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight">R$ 1.840,00</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-on-tertiary-container font-body-sm text-body-sm font-semibold">
+              <span class="material-symbols-outlined text-[16px]">trending_up</span>
+              +14% vs mês anterior • 12 quitações
+            </div>
+          </div>
+        </div>
+
+        <!-- Search and Filter Controls Bar -->
+        <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm mb-space-lg flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-space-md">
+          <!-- Left: Search Box -->
+          <div class="relative flex-1 min-w-[280px] max-w-xl">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]">search</span>
+            </div>
+            <input class="w-full h-11 pl-11 pr-4 bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-md text-body-md focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#841818] outline-none transition-all" placeholder="Buscar por Nome ou CPF..." type="text">
+          </div>
+
+          <!-- Center: Filter Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0 scrollbar-none">
+            <button class="px-3.5 py-2 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm shrink-0" type="button">Todos (5)</button>
+            <button class="px-3.5 py-2 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0" type="button">No Limite (R$ 200) (2)</button>
+            <button class="px-3.5 py-2 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0" type="button">Devendo há +30 dias (1)</button>
+            <button class="px-3.5 py-2 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0" type="button">Recentes (2)</button>
+          </div>
+
+          <!-- Right: Sort Selector -->
+          <div class="flex items-center gap-space-xs shrink-0 self-end xl:self-auto">
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant">sort</span>
+              <span class="font-medium text-on-surface-variant">Ordenar por:</span>
+              <select class="bg-transparent font-semibold text-on-surface outline-none cursor-pointer">
+                <option>Maior Saldo Devedor</option>
+                <option>Mais Dias em Aberto</option>
+                <option>Ordem Alfabética (A-Z)</option>
+                <option>Recentes Primeiro</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Content Layout (Table & Side Advisory Panel) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+          <!-- Customer List Container (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-space-md">
+            <div class="flex items-center justify-between px-space-xs">
+              <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">
+                Caderneta de Clientes Cadastrados
+              </span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">
+                Exibindo 5 de 5 registros
+              </span>
+            </div>
+
+            <!-- Customer Card 1: Marcos Paulo Mendes -->
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div class="flex items-start gap-space-md">
+                  <div class="w-11 h-11 rounded-full bg-error-container text-error font-headline-sm text-headline-sm flex items-center justify-center shrink-0 font-bold">MP</div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Marcos Paulo Mendes</h3>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                        Devendo há 35 dias
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-space-md text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+                      <span>CPF: 298.412.889-10</span>
+                      <span>•</span>
+                      <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">call</span>
+                        (11) 97412-8809
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-left sm:text-right shrink-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Saldo Devedor</span>
+                  <div class="font-headline-lg text-headline-lg text-primary font-bold">R$ 195,00</div>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-low p-space-md rounded-lg space-y-space-xs">
+                <div class="flex items-center justify-between font-label-sm text-label-sm">
+                  <div class="text-on-surface font-semibold flex items-center gap-1.5">
+                    <span>98% do teto de R$ 200,00</span>
+                    <span class="text-error font-bold">• Alerta Crítico</span>
+                  </div>
+                  <div class="text-on-surface-variant font-medium">
+                    Resta <strong class="text-on-surface">R$ 5,00</strong> de limite
+                  </div>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="credit-bar-fill credit-bar--marcos"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-space-xs">
+                <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                  <span class="material-symbols-outlined text-[16px]">schedule</span>
+                  Último acréscimo: Ontem às 22:45
+                </div>
+                <div class="flex items-center gap-space-xs">
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all" type="button">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-variant">history</span>
+                    Histórico
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-tertiary text-on-tertiary hover:opacity-95 font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">payments</span>
+                    Receber
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Card 2: Roberto Albuquerque -->
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div class="flex items-start gap-space-md">
+                  <div class="w-11 h-11 rounded-full bg-primary-fixed text-primary font-headline-sm text-headline-sm flex items-center justify-center shrink-0 font-bold">RA</div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Roberto Albuquerque</h3>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                        Devendo há 22 dias
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-space-md text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+                      <span>CPF: 034.567.891-23</span>
+                      <span>•</span>
+                      <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">call</span>
+                        (11) 98114-5567
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-left sm:text-right shrink-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Saldo Devedor</span>
+                  <div class="font-headline-lg text-headline-lg text-primary font-bold">R$ 180,00</div>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-low p-space-md rounded-lg space-y-space-xs">
+                <div class="flex items-center justify-between font-label-sm text-label-sm">
+                  <div class="text-on-surface font-semibold flex items-center gap-1.5">
+                    <span>90% do teto de R$ 200,00</span>
+                    <span class="text-error font-medium">• Limite Iminente</span>
+                  </div>
+                  <div class="text-on-surface-variant font-medium">
+                    Resta <strong class="text-on-surface">R$ 20,00</strong> de limite
+                  </div>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="credit-bar-fill credit-bar--roberto"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-space-xs">
+                <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                  <span class="material-symbols-outlined text-[16px]">schedule</span>
+                  Último acréscimo: Há 3 dias
+                </div>
+                <div class="flex items-center gap-space-xs">
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all" type="button">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-variant">history</span>
+                    Histórico
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-tertiary text-on-tertiary hover:opacity-95 font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">payments</span>
+                    Receber
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Card 3: Carlos Eduardo Silveira -->
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div class="flex items-start gap-space-md">
+                  <div class="w-11 h-11 rounded-full bg-surface-container-highest text-on-surface font-headline-sm text-headline-sm flex items-center justify-center shrink-0 font-bold">CE</div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Carlos Eduardo Silveira</h3>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Devendo há 12 dias
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-space-md text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+                      <span>CPF: 145.892.330-45</span>
+                      <span>•</span>
+                      <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">call</span>
+                        (11) 99120-4389
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-left sm:text-right shrink-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Saldo Devedor</span>
+                  <div class="font-headline-lg text-headline-lg text-on-surface font-bold">R$ 120,00</div>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-low p-space-md rounded-lg space-y-space-xs">
+                <div class="flex items-center justify-between font-label-sm text-label-sm">
+                  <div class="text-on-surface font-semibold">60% do teto de R$ 200,00</div>
+                  <div class="text-on-surface-variant font-medium">
+                    Resta <strong class="text-on-surface">R$ 80,00</strong> de limite
+                  </div>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="credit-bar-fill credit-bar--carlos"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-space-xs">
+                <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                  <span class="material-symbols-outlined text-[16px]">schedule</span>
+                  Último acréscimo: Sexta-feira passada
+                </div>
+                <div class="flex items-center gap-space-xs">
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all" type="button">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-variant">history</span>
+                    Histórico
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-tertiary text-on-tertiary hover:opacity-95 font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">payments</span>
+                    Receber
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Card 4: Ana Beatriz Nogueira -->
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div class="flex items-start gap-space-md">
+                  <div class="w-11 h-11 rounded-full bg-surface-container-highest text-on-surface font-headline-sm text-headline-sm flex items-center justify-center shrink-0 font-bold">AB</div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Ana Beatriz Nogueira</h3>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Devendo há 4 dias
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-space-md text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+                      <span>CPF: 567.890.123-44</span>
+                      <span>•</span>
+                      <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">call</span>
+                        (11) 97722-1090
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-left sm:text-right shrink-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Saldo Devedor</span>
+                  <div class="font-headline-lg text-headline-lg text-on-surface font-bold">R$ 75,00</div>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-low p-space-md rounded-lg space-y-space-xs">
+                <div class="flex items-center justify-between font-label-sm text-label-sm">
+                  <div class="text-on-surface font-semibold">37% do teto de R$ 200,00</div>
+                  <div class="text-on-surface-variant font-medium">
+                    Resta <strong class="text-on-surface">R$ 125,00</strong> de limite
+                  </div>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="credit-bar-fill credit-bar--ana"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-space-xs">
+                <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                  <span class="material-symbols-outlined text-[16px]">schedule</span>
+                  Último acréscimo: Domingo à noite
+                </div>
+                <div class="flex items-center gap-space-xs">
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all" type="button">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-variant">history</span>
+                    Histórico
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-tertiary text-on-tertiary hover:opacity-95 font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">payments</span>
+                    Receber
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Card 5: Fernando Souza -->
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div class="flex items-start gap-space-md">
+                  <div class="w-11 h-11 rounded-full bg-tertiary-fixed-dim/40 text-tertiary font-headline-sm text-headline-sm flex items-center justify-center shrink-0 font-bold">FS</div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Fernando Souza</h3>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed-dim/30 text-on-tertiary-fixed-variant font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                        Primeiro consumo hoje
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-space-md text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+                      <span>CPF: 789.012.345-67</span>
+                      <span>•</span>
+                      <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">call</span>
+                        (11) 99345-6712
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-left sm:text-right shrink-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Saldo Devedor</span>
+                  <div class="font-headline-lg text-headline-lg text-on-surface font-bold">R$ 45,00</div>
+                </div>
+              </div>
+
+              <div class="bg-surface-container-low p-space-md rounded-lg space-y-space-xs">
+                <div class="flex items-center justify-between font-label-sm text-label-sm">
+                  <div class="text-on-surface font-semibold">22% do teto de R$ 200,00</div>
+                  <div class="text-on-surface-variant font-medium">
+                    Resta <strong class="text-on-surface">R$ 155,00</strong> de limite
+                  </div>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="credit-bar-fill credit-bar--fernando"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-space-xs">
+                <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                  <span class="material-symbols-outlined text-[16px]">schedule</span>
+                  Último acréscimo: Hoje às 19:10
+                </div>
+                <div class="flex items-center gap-space-xs">
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all" type="button">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-variant">history</span>
+                    Histórico
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-tertiary text-on-tertiary hover:opacity-95 font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">payments</span>
+                    Receber
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Advisory & Credit Audit Panel (4 cols) -->
+          <div class="lg:col-span-4 flex flex-col gap-space-lg">
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Últimas Quitações</h2>
+                <span class="font-label-sm text-label-sm text-primary font-semibold hover:underline cursor-pointer">Ver todas</span>
+              </div>
+
+              <div class="space-y-space-sm">
+                <div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+                  <div class="flex items-center gap-space-sm">
+                    <div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim/40 text-tertiary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[16px]">price_check</span>
+                    </div>
+                    <div>
+                      <div class="font-label-md text-label-md text-on-surface font-bold">Juliana Prado</div>
+                      <div class="font-body-sm text-body-sm text-on-surface-variant">Pix • Quitação total</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-label-md text-label-md text-on-tertiary-container font-bold">+ R$ 200,00</div>
+                    <div class="font-label-sm text-label-sm text-on-surface-variant">Hoje, 17:30</div>
+                  </div>
+                </div>
+
+                <div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+                  <div class="flex items-center gap-space-sm">
+                    <div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim/40 text-tertiary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[16px]">price_check</span>
+                    </div>
+                    <div>
+                      <div class="font-label-md text-label-md text-on-surface font-bold">Lucas Silveira</div>
+                      <div class="font-body-sm text-body-sm text-on-surface-variant">Cartão Débito • Parcial</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-label-md text-label-md text-on-tertiary-container font-bold">+ R$ 80,00</div>
+                    <div class="font-label-sm text-label-sm text-on-surface-variant">Hoje, 14:15</div>
+                  </div>
+                </div>
+
+                <div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+                  <div class="flex items-center gap-space-sm">
+                    <div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim/40 text-tertiary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[16px]">price_check</span>
+                    </div>
+                    <div>
+                      <div class="font-label-md text-label-md text-on-surface font-bold">Bruno Monteiro</div>
+                      <div class="font-body-sm text-body-sm text-on-surface-variant">Dinheiro em Salão</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-label-md text-label-md text-on-tertiary-container font-bold">+ R$ 150,00</div>
+                    <div class="font-label-sm text-label-sm text-on-surface-variant">Ontem, 21:05</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        // Simple micro-interaction for filter tabs toggling
+        document.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', function() {
+            if (this.innerText.includes('Todos') || this.innerText.includes('No Limite') || this.innerText.includes('Devendo') || this.innerText.includes('Recentes')) {
+              const parent = this.parentElement;
+              parent.querySelectorAll('button').forEach(b => {
+                b.className = 'px-3.5 py-2 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0';
+              });
+              this.className = 'px-3.5 py-2 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm shrink-0';
+            }
+          });
+        });
+      </script>
+    </div>
+  </main>
+
+  <footer class="w-full bg-surface-container-low shadow-[0_-1px_8px_rgba(0,0,0,0.02)] mt-auto">
+    <div class="max-w-7xl mx-auto px-margin-desktop py-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-sm">
+        <span class="font-headline-sm text-headline-sm text-primary font-bold">Desenrola</span>
+        <span class="font-body-sm text-body-sm text-on-surface-variant">• Sistema Integrado de Gestão &amp; Fiado de Salão</span>
+      </div>
+      <div class="flex items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm">
+        <span>Operação Conectada</span>
+        <span>•</span>
+        <span>Módulo Salão Ativo</span>
+        <span>•</span>
+        <span>© 2024 Desenrola Bar &amp; Restaurante</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
