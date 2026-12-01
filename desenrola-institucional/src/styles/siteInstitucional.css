@@ -1,0 +1,42 @@
+.hero-overlay-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 12, 14, 0.75) 0%,
+    rgba(11, 12, 14, 0.45) 45%,
+    rgba(11, 12, 14, 0.95) 100%
+  );
+}
+
+.hero-radial-vignette {
+  background: radial-gradient(circle at center, transparent 25%, rgba(8, 9, 10, 0.75) 100%);
+}
+
+.hero-accent-text {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #ff9188 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-cta-primary {
+  background: linear-gradient(135deg, #841818 0%, #aa3430 100%);
+  box-shadow: 0 10px 30px -5px rgba(132, 24, 24, 0.6);
+}
+
+.hero-cta-primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.experience-section {
+  background: radial-gradient(circle at top right, rgba(132, 24, 24, 0.08), transparent 50%),
+    #0b0c0e;
+}
+
+.pillar-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.icon-filled-amber {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+}
