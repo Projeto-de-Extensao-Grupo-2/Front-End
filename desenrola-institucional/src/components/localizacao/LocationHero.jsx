@@ -1,4 +1,3 @@
-import React from 'react';
 
 export function LocationHero({ isSpeaking, onToggleSpeech }) {
   return (

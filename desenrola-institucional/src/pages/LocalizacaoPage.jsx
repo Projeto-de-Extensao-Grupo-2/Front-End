@@ -1,4 +1,3 @@
-import React from 'react';
 import { Header } from '../components/Header';
 import { LocationHero } from '../components/localizacao/LocationHero';
 import { LocationMainGrid } from '../components/localizacao/LocationMainGrid';

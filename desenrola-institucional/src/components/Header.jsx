@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const FALLBACK_LOGO =
   "data:image/svg+xml;utf8," +
@@ -89,6 +89,17 @@ export function Header({ isSpeaking, onToggleSpeech, onNavigate, activePage = 'h
             <span className="hidden sm:inline text-xs font-medium tracking-wide">
               {isSpeaking ? 'Pausar' : 'Áudio'}
             </span>
+          </button>
+
+          <button
+            aria-label="Acessar o Portal da Equipe"
+            className="h-10 px-3 flex items-center gap-2 rounded-full border border-white/15 bg-white/5 text-white/90 backdrop-blur-md transition-all duration-200 hover:bg-white/15 cursor-pointer"
+            onClick={() => onNavigate('login')}
+            title="Portal da Equipe"
+            type="button"
+          >
+            <span className="material-symbols-outlined text-[19px]">login</span>
+            <span className="hidden sm:inline text-xs font-medium tracking-wide">Portal</span>
           </button>
 
           <button

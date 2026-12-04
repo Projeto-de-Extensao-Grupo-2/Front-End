@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const FULL_ADDRESS = 'Rua Padre Raposo, 424 - Mooca, São Paulo - SP, CEP 03118-000';
 
