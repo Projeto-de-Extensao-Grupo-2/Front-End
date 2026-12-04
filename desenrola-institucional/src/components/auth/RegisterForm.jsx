@@ -1,14 +1,8 @@
 import { useState } from 'react';
 import { AuthInput, AuthSelect } from './AuthField';
-import { CARGOS, registerUser, saveSession } from '../../lib/auth';
+import { CARGOS, findCargo, registerUser, saveSession } from '../../lib/auth';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function wait(ms) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
 
 export function RegisterForm({ onSuccess }) {
   const [form, setForm] = useState({
@@ -32,29 +26,38 @@ export function RegisterForm({ onSuccess }) {
     event.preventDefault();
 
     const nextErrors = {};
+    const selectedCargo = findCargo(form.cargo);
 
     if (!form.nome.trim()) {
       nextErrors.nome = 'Informe seu nome completo.';
-    } else if (form.nome.trim().length < 2) {
-      nextErrors.nome = 'Digite um nome válido.';
+    } else if (form.nome.trim().length < 3) {
+      nextErrors.nome = 'Digite um nome com ao menos 3 caracteres.';
+    } else if (form.nome.trim().length > 100) {
+      nextErrors.nome = 'Use no máximo 100 caracteres.';
     }
 
     if (!form.email.trim()) {
       nextErrors.email = 'Informe seu e-mail funcional.';
     } else if (!EMAIL_PATTERN.test(form.email.trim())) {
       nextErrors.email = 'Digite um e-mail válido, como nome@desenrola.com.br.';
+    } else if (form.email.trim().length > 100) {
+      nextErrors.email = 'Use no máximo 100 caracteres.';
     }
 
     if (!form.cargo) {
       nextErrors.cargo = 'Selecione seu cargo ou função.';
-    } else if (!CARGOS.includes(form.cargo)) {
+    } else if (!selectedCargo) {
       nextErrors.cargo = 'Selecione uma das funções disponíveis.';
+    } else if (selectedCargo.disabled) {
+      nextErrors.cargo = selectedCargo.disabledReason;
     }
 
     if (!form.senha) {
       nextErrors.senha = 'Crie uma senha de acesso.';
     } else if (form.senha.length < 6) {
       nextErrors.senha = 'Use ao menos 6 caracteres.';
+    } else if (form.senha.length > 20) {
+      nextErrors.senha = 'Use no máximo 20 caracteres.';
     }
 
     if (!form.confirmarSenha) {
@@ -70,30 +73,30 @@ export function RegisterForm({ onSuccess }) {
     setSubmitting(true);
     setFeedback(null);
 
-    await wait(600);
+    try {
+      const user = await registerUser({
+        nome: form.nome,
+        email: form.email,
+        senha: form.senha,
+        cargo: form.cargo,
+      });
 
-    const result = registerUser({
-      nome: form.nome,
-      email: form.email,
-      senha: form.senha,
-      cargo: form.cargo,
-    });
-
-    if (!result.ok) {
+      saveSession(user, true);
+      setSubmitting(false);
+      onSuccess(user);
+    } catch (error) {
       setSubmitting(false);
 
-      if (result.error.includes('e-mail')) {
-        setErrors({ email: result.error });
-      } else {
-        setFeedback({ tone: 'error', message: result.error });
+      if (error.field) {
+        setErrors({ [error.field]: error.message });
+        return;
       }
 
-      return;
+      setFeedback({
+        tone: 'error',
+        message: error.message || 'Não foi possível concluir o cadastro. Tente novamente.',
+      });
     }
-
-    saveSession(result.user, true);
-    setSubmitting(false);
-    onSuccess(result.user);
   };
 
   return (
@@ -130,6 +133,7 @@ export function RegisterForm({ onSuccess }) {
 
         <AuthSelect
           error={errors.cargo}
+          hint="O back-end atual aceita Administrador (Gerência) e Garçom (Salão)."
           id="register-cargo"
           label="Cargo / Função"
           onChange={(event) => updateField('cargo', event.target.value)}

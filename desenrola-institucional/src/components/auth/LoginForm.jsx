@@ -1,18 +1,8 @@
 import { useState } from 'react';
 import { AuthInput } from './AuthField';
-import {
-  authenticate,
-  DEMO_CREDENTIALS,
-  saveSession,
-} from '../../lib/auth';
+import { login, saveSession } from '../../lib/auth';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function wait(ms) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
 
 export function LoginForm({ onSuccess }) {
   const [form, setForm] = useState({
@@ -53,32 +43,19 @@ export function LoginForm({ onSuccess }) {
     setSubmitting(true);
     setFeedback(null);
 
-    await wait(450);
+    try {
+      const user = await login(form.email, form.senha);
 
-    const user = authenticate(form.email, form.senha);
-
-    if (!user) {
+      saveSession(user, form.remember);
+      setSubmitting(false);
+      onSuccess(user);
+    } catch (error) {
       setSubmitting(false);
       setFeedback({
         tone: 'error',
-        message: 'E-mail ou senha inválidos. Confira os dados e tente novamente.',
+        message: error.message || 'Não foi possível entrar no portal. Tente novamente.',
       });
-      return;
     }
-
-    saveSession(user, form.remember);
-    setSubmitting(false);
-    onSuccess(user);
-  };
-
-  const fillDemoAccess = () => {
-    setForm({
-      email: DEMO_CREDENTIALS.email,
-      senha: DEMO_CREDENTIALS.senha,
-      remember: true,
-    });
-    setErrors({});
-    setFeedback(null);
   };
 
   return (
@@ -184,24 +161,6 @@ export function LoginForm({ onSuccess }) {
           ) : null}
         </button>
       </form>
-
-      <div className="mt-4 rounded-lg border border-[#ebe6e6] bg-[#faf9f9] p-3">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[10.5px] font-bold text-[#3f3a3a]">Acesso de demonstração</p>
-            <p className="mt-0.5 break-words text-[10px] leading-snug text-[#8a8383]">
-              {DEMO_CREDENTIALS.email} · {DEMO_CREDENTIALS.senha}
-            </p>
-          </div>
-          <button
-            className="h-8 shrink-0 rounded-md border border-[#ddd6d6] bg-white px-3 text-[10.5px] font-semibold text-[#4b4646] shadow-sm transition-colors hover:bg-[#f7f3f3]"
-            onClick={fillDemoAccess}
-            type="button"
-          >
-            Preencher
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

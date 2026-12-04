@@ -240,7 +240,7 @@ export function DashboardExecutivaPage({ session, onLogout, onNavigate, onFlash 
                 {getShiftLabel()}
               </span>
               <span className="text-[11px] font-medium text-[#1a1c1d]">
-                {session?.nome || 'Equipe'} / {session?.cargo || 'Gerência'}
+                {session?.nome || 'Equipe'} / {session?.cargoLabel || session?.cargo || 'Gerência'}
               </span>
             </div>
 

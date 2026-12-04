@@ -4,7 +4,7 @@ import { LocalizacaoPage } from './pages/LocalizacaoPage';
 import { AuthPage } from './pages/AuthPage';
 import { DashboardExecutivaPage } from './pages/DashboardExecutivaPage';
 import { Toast } from './components/Toast';
-import { clearSession, getSession, isGerencia } from './lib/auth';
+import { getSession, isGerencia, logout } from './lib/auth';
 
 const PAGE_HASH = {
   home: '#',
@@ -94,7 +94,7 @@ export function App() {
     const timer = setTimeout(() => {
       if (!activeSession) {
         showFlash(
-          'Faça login com um perfil de Gerência para acessar a Dashboard Executiva.',
+          'Faça login com um perfil Administrador (Gerência) para acessar a Dashboard Executiva.',
           'info'
         );
         setCurrentPage('login');
@@ -106,7 +106,9 @@ export function App() {
       if (!isGerencia(activeSession)) {
         setSession(activeSession);
         showFlash(
-          `Acesso restrito: o perfil ${activeSession.cargo} não possui permissão para a Dashboard Executiva.`,
+          `Acesso restrito: o perfil ${
+            activeSession.cargoLabel || activeSession.cargo
+          } não possui permissão para a Dashboard Executiva.`,
           'error'
         );
         setCurrentPage('home');
@@ -132,7 +134,9 @@ export function App() {
       }
 
       showFlash(
-        `${action} com sucesso. Seu perfil ${user.cargo} não possui acesso à Dashboard Executiva.`,
+        `${action} com sucesso. Seu perfil ${
+          user.cargoLabel || user.cargo
+        } não possui acesso à Dashboard Executiva.`,
         'success'
       );
       navigate('home');
@@ -140,8 +144,8 @@ export function App() {
     [navigate, showFlash]
   );
 
-  const handleLogout = useCallback(() => {
-    clearSession();
+  const handleLogout = useCallback(async () => {
+    await logout();
     setSession(null);
     showFlash('Sessão encerrada com segurança.', 'info');
     navigate('login');

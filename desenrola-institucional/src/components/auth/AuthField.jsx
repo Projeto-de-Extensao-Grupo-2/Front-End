@@ -82,6 +82,9 @@ export function AuthSelect({
   ...selectProps
 }) {
   const hasValue = Boolean(selectProps.value);
+  const normalizedOptions = options.map((option) =>
+    typeof option === 'string' ? { value: option, label: option } : option
+  );
 
   return (
     <FieldShell error={error} hint={hint} id={id} label={label}>
@@ -103,9 +106,9 @@ export function AuthSelect({
           <option disabled value="">
             {placeholder}
           </option>
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
+          {normalizedOptions.map((option) => (
+            <option disabled={option.disabled} key={option.value} value={option.value}>
+              {option.label}
             </option>
           ))}
         </select>
